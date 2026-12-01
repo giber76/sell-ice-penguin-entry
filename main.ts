@@ -24,4 +24,12 @@ const LINE =
 const outDir =
   process.env.OUTPUT_DIR ?? process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
+// Gate self-check: the competition requires a single line of 1-199
+// chars. Refuse to write anything outside that range rather than
+// silently submitting an invalid entry.
+if (LINE.length < 1 || LINE.length > 199) {
+  throw new Error(
+    `entry line must be 1-199 chars, got ${LINE.length} chars`,
+  );
+}
 writeFileSync(`${outDir}/entry.txt`, LINE, "utf8");
